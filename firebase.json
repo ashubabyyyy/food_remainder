@@ -1,0 +1,68 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "eat-rem",
+          "appId": "1:126854682947:android:fc43aca54549c7e9e8f7f6",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "eat-rem",
+          "configurations": {
+            "android": "1:126854682947:android:fc43aca54549c7e9e8f7f6",
+            "ios": "1:126854682947:ios:46f97b008c0392a3e8f7f6",
+            "macos": "1:126854682947:ios:46f97b008c0392a3e8f7f6",
+            "web": "1:126854682947:web:02e50e7539045e2fe8f7f6",
+            "windows": "1:126854682947:web:f3c649d7e5633e61e8f7f6"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "codebase": "default",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run lint"
+      ],
+      "source": "functions"
+    },
+    {
+      "source": "mealfunctions",
+      "codebase": "mealfunctions",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ]
+}
